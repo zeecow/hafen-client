@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Queue;
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -295,6 +294,7 @@ public class ZeeConfig {
     static boolean clickOpiumDragonSmokeCurios = Utils.getprefb("clickOpiumDragonSmokeCurios",false);
     static boolean showMsgAttrChanges = Utils.getprefb("showMsgAttrChanges",true);
     static boolean desaturateMinimap = Utils.getprefb("desaturateMinimap",true);;
+    static boolean sortQuestsByTasks = false;
 
     public static boolean playMidiRadio = Utils.getprefb("playMidiRadio",false);
     static Runnable playMidiRadioRunnable = () -> ZeeMidiRadio.toggleRadio();

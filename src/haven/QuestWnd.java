@@ -525,6 +525,8 @@ public class QuestWnd extends Widget {
 	private boolean loading = false;
 	private final Comparator<Quest> comp = new Comparator<Quest>() {
 	    public int compare(Quest a, Quest b) {
+        if (ZeeConfig.sortQuestsByTasks)
+            return((a.ncond - a.ndcond) - (b.ncond - b.ndcond));
 		return(b.mtime - a.mtime);
 	    }
 	};
@@ -682,6 +684,19 @@ public class QuestWnd extends Widget {
 		     lists.new TabButton(0, "Current",   cqst),
 		     lists.new TabButton(0, "Completed", dqst));
 	pack();
+
+    //checkbox sort by tasks
+    add(new CheckBox("sort by tasks"){
+        { a = ZeeConfig.sortQuestsByTasks;  }
+        public void set(boolean val) {
+            ZeeConfig.sortQuestsByTasks = a = val;
+            QuestList questList = QuestWnd.this.cqst;
+            if (questList!=null)
+                Collections.sort(questList.quests, questList.comp);
+            else
+                ZeeConfig.println("QuestWnd > task sorting list null");
+        }
+    }, 260, 0);
     }
 
     public void addchild(Widget child, Object... args) {
