@@ -5000,6 +5000,19 @@ public class ZeeConfig {
         return null;
     }
 
+    // ex: ("craft","hempcloth")  ("bp","stonecolumn")
+    static MenuGrid.PagButton getMenuButton(String s1, String s2) {
+        MenuGrid menu = ZeeConfig.gameUI.menu;
+        for (MenuGrid.Pagina pag : menu.paginae) {
+            String[] ad = pag.button().act().ad;
+            if (ad==null || ad.length<2)
+                continue;
+            if (ad[0].contentEquals(s1) && ad[1].contentEquals(s2))
+                return pag.button();
+        }
+        return null;
+    }
+
     public static String getPlayerLocationName() {
         switch (playerLocation){
             case LOCATION_CABIN: return "cabin";

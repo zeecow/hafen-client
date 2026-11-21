@@ -2178,12 +2178,6 @@ public class ZeeManagerGobs extends ZeeThread{
                 ZeeManagerTrees.treeloganizerExit("couldnt lift treelog");
             }
         }
-        else if(petalName.contentEquals("wave")){
-            ZeeConfig.gameUI.menu.wdgmsg("act","pose","wave",0);
-        }
-        else if(petalName.contentEquals("laugh")){
-            ZeeConfig.gameUI.menu.wdgmsg("act","pose","lol",0);
-        }
         else if(petalName.contentEquals("get XP from well")){
             getXpFromWell(gob);
         }
@@ -2194,8 +2188,11 @@ public class ZeeManagerGobs extends ZeeThread{
                 println("context menu > build > arr null");
             else if (arr.length < 2)
                 println("context menu > build >  arr length too short");
-            else
-                ZeeConfig.gameUI.menu.wdgmsg("act","bp",arr[1],0);
+            else {
+                MenuGrid.PagButton button = ZeeConfig.getMenuButton("bp", arr[1]);
+                if (button!=null)
+                    button.use(new MenuGrid.Interaction(1, ZeeConfig.gameUI.menu.ui.modflags()));
+            }
         }
         // generic "Craft [argName]"
         else if(petalName.startsWith("Craft ")){
@@ -2204,8 +2201,11 @@ public class ZeeManagerGobs extends ZeeThread{
                 println("context menu > craft > arr null");
             else if (arr.length < 2)
                 println("context menu > craft > arr length too short");
-            else
-                ZeeConfig.gameUI.menu.wdgmsg("act","craft",arr[1],0);
+            else {
+                MenuGrid.PagButton button = ZeeConfig.getMenuButton("craft", arr[1]);
+                if (button!=null)
+                    button.use(new MenuGrid.Interaction(1, ZeeConfig.gameUI.menu.ui.modflags()));
+            }
         }
         // alchemy book
         else if (petalName.contentEquals("Open Alchemy Book")){
