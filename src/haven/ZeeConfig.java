@@ -1129,21 +1129,6 @@ public class ZeeConfig {
             if (winCapOriginal.contentEquals("Cheese Tray")) {
                 ZeeManagerItems.cheeseTrayMakeWindow(window);
             }
-            // cloths
-            else if (List.of("Linen Cloth", "Hemp Cloth").contains(winCapOriginal)) {
-                if (!ZeeManagerCraft.clothRecipeOpen)
-                    ZeeManagerCraft.clothRecipeOpened(window);
-            }
-            // rope
-            else if (winCapOriginal.contentEquals("Rope")) {
-                if (!ZeeManagerCraft.ropeRecipeOpen)
-                    ZeeManagerCraft.ropeRecipeOpened(window);
-            } else {
-                if (ZeeManagerCraft.clothRecipeOpen)
-                    ZeeManagerCraft.clothWindowClosed();
-                else if (ZeeManagerCraft.ropeRecipeOpen)
-                    ZeeManagerCraft.ropeWindowClosed();
-            }
 
             // checkbox auto pick irrlight
             makeWindowAddIrrlightCheckbox(window);
@@ -5000,7 +4985,7 @@ public class ZeeConfig {
         return null;
     }
 
-    // ex: ("craft","hempcloth")  ("bp","stonecolumn")
+    // ex: ("craft","hempcloth")  ("bp","column")
     static MenuGrid.PagButton getMenuButton(String s1, String s2) {
         MenuGrid menu = ZeeConfig.gameUI.menu;
         for (MenuGrid.Pagina pag : menu.paginae) {
