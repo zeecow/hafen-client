@@ -3402,6 +3402,7 @@ public class ZeeManagerGobs extends ZeeThread{
         listQueuedActTargets = null;
         queueActBusy = false;
         isQueueActAllGobs = false;
+        ZeeThread.doCancelClick();
     }
     static void queueActUpdLabels(){
         if (lastMenuGridActArgs==null || lastMenuGridActArgs.length==0) {
