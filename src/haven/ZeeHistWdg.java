@@ -6,9 +6,9 @@ import java.util.Collections;
 public class ZeeHistWdg extends Widget{
 
     public static boolean ignoreNextMenuMsg;
-    static ArrayList<String> arrNames = new ArrayList<>();
-    static ArrayList<MenuGrid.PagButton> arrBtns = new ArrayList<MenuGrid.PagButton>();
     final static int maxHist = 10;
+    static ArrayList<MenuGrid.PagButton> arrBtns = new ArrayList<MenuGrid.PagButton>(maxHist);
+    static ArrayList<String> arrNames = new ArrayList<>(maxHist);
     final static int xpad = 2;
 
     ZeeHistWdg(){
@@ -20,24 +20,27 @@ public class ZeeHistWdg extends Widget{
     }
 
     static void checkMenuHistory(MenuGrid.PagButton pagButton, Object[] args) {
-        //button already in history
-        if (arrNames.contains(pagButton.name())){
-            //bump used button if possible
+
+        // button is new
+        if (!arrNames.contains(pagButton.name())) {
+
+            // add new btn to the left
+            arrBtns.add(0, pagButton);
+            arrNames.add(0, pagButton.name());
+
+            // equivalent to moving all items to the right
+            if (arrBtns.size() > maxHist) arrBtns.remove(arrBtns.size() - 1);
+            if (arrNames.size() > maxHist) arrNames.remove(arrNames.size() - 1);
+        }
+        // button is already in histwdg
+        else {
+            // bump to the left
             int ibtn = arrNames.indexOf(pagButton.name());
-            if (ibtn < arrNames.size()-1){
-                Collections.swap(arrNames,ibtn,ibtn+1);
-                Collections.swap(arrBtns,ibtn,ibtn+1);
+            if (ibtn > 0){
+                Collections.swap(arrNames,ibtn,ibtn-1);
+                Collections.swap(arrBtns,ibtn,ibtn-1);
             }
-            return;
         }
-        //remove oldest button
-        if(arrNames.size() == maxHist) {
-            arrNames.remove(0);
-            arrBtns.remove(0);
-        }
-        // add new button to hist
-        arrNames.add(0,pagButton.name());
-        arrBtns.add(0,pagButton);
     }
 
     public static void clearHistory() {
@@ -78,9 +81,9 @@ public class ZeeHistWdg extends Widget{
             ignoreNextMenuMsg = true;
             btn.pag.scm.wdgmsg("act", args);
             //bump used button if possible
-            if (ibtn < arrNames.size()-1){
-                Collections.swap(arrNames,ibtn,ibtn+1);
-                Collections.swap(arrBtns,ibtn,ibtn+1);
+            if (ibtn > 0){
+                Collections.swap(arrNames,ibtn,ibtn-1);
+                Collections.swap(arrBtns,ibtn,ibtn-1);
             }
             return true;
         }
