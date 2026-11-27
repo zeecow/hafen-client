@@ -293,7 +293,8 @@ public class ZeeConfig {
     static boolean menuFastAnim = Utils.getprefb("menuFastAnim",true);
     static boolean clickOpiumDragonSmokeCurios = Utils.getprefb("clickOpiumDragonSmokeCurios",false);
     static boolean showMsgAttrChanges = Utils.getprefb("showMsgAttrChanges",true);
-    static boolean desaturateMinimap = Utils.getprefb("desaturateMinimap",true);;
+    static boolean desaturateMinimap = Utils.getprefb("desaturateMinimap",true);
+    public static boolean stopIrrlanternFlickering = Utils.getprefb("stopIrrlanternFlickering",true);
     static boolean sortQuestsByTasks = false;
 
     public static boolean playMidiRadio = Utils.getprefb("playMidiRadio",false);

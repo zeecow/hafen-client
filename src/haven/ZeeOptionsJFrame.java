@@ -361,6 +361,8 @@ public class ZeeOptionsJFrame extends JFrame {
 
         panelTabMisc.add(new ZeeOptionJCheckBox( "Show gob health number", "showGobHealthNumber"),c);
 
+        panelTabMisc.add(new ZeeOptionJCheckBox( "Stop Irrlantern flickering", "stopIrrlanternFlickering"),c);
+
         //mini trees
         pan = new JPanel(new FlowLayout(FlowLayout.LEFT));
         panelTabMisc.add(pan,c);
