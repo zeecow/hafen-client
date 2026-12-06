@@ -2756,6 +2756,7 @@ public class ZeeConfig {
         List<Window> ret = new ArrayList<>();
         if(gameUI==null)
             return ret;
+        name = name.strip();
         Set<Window> windows = gameUI.children(Window.class);
         for(Window w : windows) {
             if(w.cap.equalsIgnoreCase(name)){
