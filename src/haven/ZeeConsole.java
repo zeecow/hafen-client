@@ -5,9 +5,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.*;
 import java.util.List;
 
 @SuppressWarnings("deprecation")
@@ -114,8 +112,10 @@ public class ZeeConsole {
             helpLines.add("======== examples ========");
             helpLines.add(":zeecow gobfind borka");
             helpLines.add("      highlight players");
-            helpLines.add(":zeecow win cupboard , stack");
-            helpLines.add("      select cupboard windows , stack similar items ");
+            helpLines.add(":zeecow win cupboard|chest , stack");
+            helpLines.add("      select named windows , stack similar items ");
+            helpLines.add(":zeecow win , stack");
+            helpLines.add("      select default windows (containers, main inv), then stack");
             helpLines.add(":zeecow itres cheesetray , clickmenu slice up");
             helpLines.add("      select cheesetrays , clickmenu \"Slice up\"");
             helpLines.add("======== gob cmds ========");
@@ -131,7 +131,8 @@ public class ZeeConsole {
             helpLines.add("   clg         clear gobs text/color/pointer");
             helpLines.add("   clg [tpc]   clear gobs [t]ext, [c]olor, [p]ointer");
             helpLines.add("======== items cmds ========");
-            helpLines.add("   win []           select windows named []");
+            helpLines.add("   win cap1|cap2    select windows named cap1,cap2,...");
+            helpLines.add("   win              select default windows, containers and main inv");
             helpLines.add("   itname []        select items which name contains []");
             helpLines.add("   itres []         select items with resname contains []");
             helpLines.add("   stack [delayMs]  stack unstacked items from sel win/items ");
@@ -272,16 +273,24 @@ public class ZeeConsole {
             windows items cmds
          */
         else if (cmd.contentEquals("win")){
+            // no params, default to maininv and containers
             if (arr.length < 2){
-                ZeeConfig.msgError("win parameter missing");
-                showWindow();
-                return null;
+                List<Window> wins = new ArrayList<>();
+                for (Window w : ZeeConfig.getWindowsOpened()) {
+                    if (ZeeConfig.isWindowContainer(w) || w.cap.equalsIgnoreCase("inventory"))
+                        wins.add(w);
+                }
+                ret = wins;
             }
-            String windowName = arr[1];
-            for (int i = 2; i < arr.length; i++) {
-                windowName += " " + arr[i];
+            // param = window name(s)
+            else{
+                String[] windowNames = arr[1].split("\\|"); //  separator "|"
+                List<Window> tempwins = new ArrayList<>();
+                for (String windowName : windowNames) {
+                    tempwins.addAll(ZeeConfig.getWindows(windowName));
+                }
+                ret = tempwins;
             }
-            ret = ZeeConfig.getWindows(windowName);
         }
         else if (cmd.contentEquals("itname")){
             ret = selectWindowsItemsInfoName(arr);
@@ -974,7 +983,7 @@ public class ZeeConsole {
     @SuppressWarnings("unchecked")
     private static List<Window> getWinsSelected() {
         List<Window> wins;
-        // default to maininv and containers
+        // default to maininv and containers // TODO remove unecessary?
         if (!(lastCmdResults instanceof List)){
             wins = new ArrayList<>();
             for (Window w : ZeeConfig.getWindowsOpened()) {
