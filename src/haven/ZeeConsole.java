@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.*;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @SuppressWarnings("deprecation")
 public class ZeeConsole {
@@ -277,10 +278,15 @@ public class ZeeConsole {
             if (arr.length < 2){
                 List<Window> wins = new ArrayList<>();
                 for (Window w : ZeeConfig.getWindowsOpened()) {
+                    if (ZeeConfig.isWindowNoStackContainer(w)) {
+                        //println(" IGNORING "+w.cap);
+                        continue;
+                    }
                     if (ZeeConfig.isWindowContainer(w) || w.cap.equalsIgnoreCase("inventory"))
                         wins.add(w);
                 }
                 ret = wins;
+                //println(" ACCEPTING "+wins.stream().map(window -> window.cap).collect(Collectors.joining(",")));
             }
             // param = window name(s)
             else{

@@ -2735,6 +2735,23 @@ public class ZeeConfig {
         return false;
     }
 
+    public static boolean isWindowNoStackContainer(Window window) {
+        final String[] noStackingContainers = (
+                "Notice Board,Table,Furnace,Smelter,Desk,"
+                +"Tub,Compost Bin,Extraction Press,Rack,Herbalist Table,Frame,"
+                +"Chicken Coop,Rabbit Hutch,Oven,Steel crucible,"
+                +"Cauldron,Pane mold,Kiln,Smoke shed,Finery Forge,"
+                +"Fireplace,Quiver,Creel,Spawning bed,Pickling crock"
+                // ? Tidepool , Shelf
+        ).split(",");
+        for (String contName: noStackingContainers) {
+            if ( !isMakewindow(window) && window.cap.contains(contName) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static List<Window> getContainersWindows(boolean considerStockpileContainer) {
         List<Window> ret = new ArrayList<>();
         if(gameUI==null)
